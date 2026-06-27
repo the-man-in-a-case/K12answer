@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+backend/.env
+backend/app/data/*.db
+backend/app/data/*.db-wal
+backend/app/data/*.db-shm
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Editor / OS
+.DS_Store
+*.log
+.idea/
+.vscode/
