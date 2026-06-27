@@ -1,0 +1,19 @@
+[Unit]
+Description=Guorong Quiz FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/guorong/backend
+Environment="PATH=/var/www/guorong/backend/.venv/bin"
+EnvironmentFile=/var/www/guorong/backend/.env
+# 2G 内存：单 worker
+ExecStart=/var/www/guorong/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=3
+# 内存保护：超限自动重启（按需调整）
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

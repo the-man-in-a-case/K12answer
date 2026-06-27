@@ -1,0 +1,30 @@
+# 可选：单机起 backend + nginx（静态前端需先各自 npm run build）
+services:
+  backend:
+    build: ./backend
+    container_name: guorong-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/app/data:/app/app/data # SQLite 持久化
+    expose:
+      - "8000"
+    deploy:
+      resources:
+        limits:
+          memory: 900m
+
+  nginx:
+    image: nginx:alpine
+    container_name: guorong-nginx
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/guorong.docker.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend-quiz/dist:/var/www/guorong/quiz:ro
+      - ./frontend-admin/dist:/var/www/guorong/admin:ro
+      - ./assets:/var/www/guorong/assets:ro

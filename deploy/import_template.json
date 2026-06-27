@@ -1,0 +1,65 @@
+{
+  "quiz_set": {
+    "title": "编程潜质小测验",
+    "theme": "编程潜质",
+    "description": "和果绒一起，看看宝贝的逻辑、创造与动手潜力～",
+    "cover_image": "/assets/characters/love.png",
+    "age_min": 5,
+    "age_max": 10,
+    "is_published": true,
+    "scoring_config": {
+      "dimensions": ["逻辑", "创造", "专注", "表达", "动手"],
+      "normalize": "percent",
+      "max_per_dimension": null
+    }
+  },
+  "questions": [
+    {
+      "order": 1,
+      "type": "text_choice",
+      "title": "你更喜欢做哪件事呀？",
+      "content": { "text": "你更喜欢做哪件事呀？" },
+      "options": [
+        { "key": "A", "label": "用积木搭一座城堡", "dimension_scores": { "逻辑": 2, "动手": 3 } },
+        { "key": "B", "label": "画一幅天马行空的画", "dimension_scores": { "创造": 3, "表达": 1 } },
+        { "key": "C", "label": "拼一个很难的拼图", "dimension_scores": { "逻辑": 3, "专注": 2 } }
+      ],
+      "correct_answer": null,
+      "dimension_tags": ["逻辑", "创造", "动手"]
+    },
+    {
+      "order": 2,
+      "type": "image_choice",
+      "title": "哪个小图案是下一个？",
+      "content": { "text": "看看规律，哪个图案应该排在最后？" },
+      "options": [
+        { "key": "A", "label": "圆形", "media": "/assets/characters/love.png", "dimension_scores": { "逻辑": 3 } },
+        { "key": "B", "label": "三角形", "media": "/assets/characters/wink.png", "dimension_scores": { "逻辑": 1 } }
+      ],
+      "correct_answer": "A",
+      "dimension_tags": ["逻辑"]
+    },
+    {
+      "order": 3,
+      "type": "html_animation",
+      "title": "帮果绒把小球放进对的篮子里！",
+      "content": {
+        "html": "<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:sans-serif;text-align:center;padding:20px}button{font-size:18px;padding:12px 20px;margin:8px;border-radius:14px;border:2px solid #ff8c42;background:#fff3e8;color:#ff8c42;font-weight:700}</style></head><body><p>你会先做哪一步？</p><button onclick=\"send(3,1)\">先想清楚再动手</button><button onclick=\"send(1,3)\">先试试看再说</button><script>function send(logic,creativity){parent.postMessage({type:'GR_QUIZ_ANSWER',questionId:'3',payload:{choice:logic>creativity?'plan':'try'},dimensionScores:{逻辑:logic,创造:creativity}},'*');document.body.innerHTML='<p>果绒收到啦 🎉</p>';}<\/script></body></html>"
+      },
+      "options": [],
+      "correct_answer": null,
+      "dimension_tags": ["逻辑", "创造"]
+    },
+    {
+      "order": 4,
+      "type": "html_embed",
+      "title": "果绒的拖拽小游戏（整套外部 HTML 示例）",
+      "content": {
+        "url": "https://example.com/quiz-games/drag-sort.html"
+      },
+      "options": [],
+      "correct_answer": null,
+      "dimension_tags": ["动手", "专注"]
+    }
+  ]
+}
